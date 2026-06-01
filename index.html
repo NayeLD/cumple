@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Elena</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:radial-gradient(circle at top,#1a1a40,#050510,#000);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+}
+
+#titulo{
+    font-size:3em;
+    text-align:center;
+    color:#ff8ad8;
+    text-shadow:
+    0 0 10px #ff8ad8,
+    0 0 20px #ff8ad8,
+    0 0 40px #ff8ad8,
+    0 0 80px #ff8ad8;
+}
+
+#mensaje{
+    margin-top:25px;
+    width:80%;
+    max-width:700px;
+    text-align:center;
+    font-size:1.2em;
+    opacity:0;
+    transition:2s;
+    color:#f5d9ff;
+}
+
+.tulipanes{
+    margin-top:30px;
+    font-size:3em;
+}
+
+.estrella{
+    position:absolute;
+    color:white;
+    animation:brillar 3s infinite;
+}
+
+@keyframes brillar{
+    50%{
+        opacity:.2;
+    }
+}
+
+.corazon{
+    position:absolute;
+    animation:subir 8s linear forwards;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+button{
+    margin-top:30px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff66cc;
+    color:white;
+    font-size:1em;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff66cc;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#carta{
+    display:none;
+    margin-top:20px;
+    width:85%;
+    max-width:700px;
+    text-align:center;
+    color:#ffe6fa;
+    line-height:1.8;
+}
+
+</style>
+</head>
+<body>
+
+<h1 id="titulo"></h1>
+
+<div id="mensaje">
+✨ feliz cumpleaños.... ✨
+</div>
+
+<div class="tulipanes">
+🌷 🌷 🌷 🌷 🌷
+</div>
+
+<button onclick="mostrarCarta()">
+💌 Abrir Carta
+</button>
+
+<div id="carta">
+Quiero desearte un cumpleaños lleno de momentos felices, sonrisas sinceras y recuerdos que te acompañen durante mucho tiempo. Gracias por cada momento compartido, por tu forma de ser y por la luz que llevas contigo incluso en los días más simples.
+
+Espero que este nuevo año de vida te acerque a todo aquello que sueñas, que encuentres felicidad en los pequeños detalles y que nunca te falten razones para seguir adelante con la misma fuerza y alegría que te caracterizan.
+
+Recuerda que hay personas que te aprecian más de lo que imaginas y que hoy desean verte sonreír más que nunca. 💜
+
+Que este día esté lleno de cariño, sorpresas bonitas y momentos inolvidables.
+
+🌙✨ Feliz Cumpleaños, Elena. ✨🌙
+
+Con mucho cariño,
+Naye 🌷
+</div>
+
+<script>
+
+const texto = "🎂 Feliz Cumpleaños Elena 🎂";
+let i = 0;
+
+function escribir(){
+    if(i < texto.length){
+        document.getElementById("titulo").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir,120);
+    }else{
+        document.getElementById("mensaje").style.opacity="1";
+    }
+}
+
+escribir();
+
+for(let i=0;i<80;i++){
+
+    let estrella=document.createElement("div");
+    estrella.classList.add("estrella");
+
+    estrella.innerHTML="✦";
+
+    estrella.style.left=Math.random()*100+"vw";
+    estrella.style.top=Math.random()*100+"vh";
+    estrella.style.fontSize=Math.random()*10+5+"px";
+
+    estrella.style.animationDelay=Math.random()*3+"s";
+
+    document.body.appendChild(estrella);
+}
+
+function crearCorazon(){
+
+    let corazon=document.createElement("div");
+
+    corazon.classList.add("corazon");
+    corazon.innerHTML="💜";
+
+    corazon.style.left=Math.random()*100+"vw";
+    corazon.style.fontSize=(20+Math.random()*25)+"px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },8000);
+
+}
+
+setInterval(crearCorazon,700);
+
+function mostrarCarta(){
+    document.getElementById("carta").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
